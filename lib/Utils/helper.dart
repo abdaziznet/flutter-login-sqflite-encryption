@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:toast/toast.dart';
 
-alertDialog(BuildContext context, String msg) {
-  Toast.show(msg, context, duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
+void alertDialog(BuildContext context, String msg) {
+  ToastContext().init(context);
+  Toast.show(msg, duration: Toast.lengthLong, gravity: Toast.bottom);
 }
 
-validateEmail(String email) {
-  final emailRegex = new RegExp(
+bool validateEmail(String email) {
+  final emailRegex = RegExp(
       r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$');
   return emailRegex.hasMatch(email);
 }

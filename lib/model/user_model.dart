@@ -1,28 +1,28 @@
 class UserModel {
-  int? UserId;
-  String? UserName;
-  String? Email;
-  String? Password;
+  int? userId;
+  String? userName;
+  String? email;
+  String? password;
 
   UserModel(
-      {this.UserId = 0,
-      required this.UserName,
-      required this.Email,
-      required this.Password});
+      {this.userId = 0,
+      required this.userName,
+      required this.email,
+      required this.password});
 
   Map<String, dynamic> toMap() {
     var map = <String, dynamic>{
-      'user_name': UserName,
-      'email': Email,
-      'password': Password,
+      'user_name': userName,
+      'email': email,
+      'password': password,
     };
     return map;
   }
 
   UserModel.fromMap(Map<String, dynamic> map) {
-    UserId = map['user_Id'];
-    UserName = map['user_name'];
-    Email = map['email'];
-    Password = map['password'];
+    userId = map['user_id'];
+    userName = map['user_name'];
+    email = map['email'];
+    password = map['password'];
   }
 }

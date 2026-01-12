@@ -1,23 +1,18 @@
-import 'dart:convert';
-
 import 'package:encrypt/encrypt.dart' as encrypt;
 
 class Encryption {
   static final key = encrypt.Key.fromSecureRandom(32);
   static final iv = encrypt.IV.fromSecureRandom(16);
   static final encrypter = encrypt.Encrypter(encrypt.AES(key));
+
   //For AES Encryption/Decryption
-  static encryptAES(text) {
+  static encrypt.Encrypted encryptAES(String text) {
     final encrypted = encrypter.encrypt(text, iv: iv);
-    // print(encrypted.bytes);
-    // print(encrypted.base16);
-    // print(encrypted.base64);
     return encrypted;
   }
 
-  static decryptAES(text) {
+  static String decryptAES(encrypt.Encrypted text) {
     final decrypted = encrypter.decrypt(text, iv: iv);
-    // print(decrypted);
     return decrypted;
   }
 
@@ -28,13 +23,12 @@ class Encryption {
   static final fernet = encrypt.Fernet(keyFernet);
   static final encrypterFernet = encrypt.Encrypter(fernet);
 
-  static encryptFernet(text) {
+  static encrypt.Encrypted encryptFernet(String text) {
     final encrypted = encrypterFernet.encrypt(text);
-    //print(fernet.extractTimestamp(encrypted.bytes)); // unix timestamp
     return encrypted;
   }
 
-  static decryptFernet(text) {
+  static String decryptFernet(encrypt.Encrypted text) {
     return encrypterFernet.decrypt(text);
   }
 
@@ -43,15 +37,12 @@ class Encryption {
   static final ivSalsa20 = encrypt.IV.fromLength(8);
   static final encrypteSalsa20 = encrypt.Encrypter(encrypt.Salsa20(keySalsa20));
 
-  static encryptSalsa20(text) {
+  static encrypt.Encrypted encryptSalsa20(String text) {
     final encrypted = encrypteSalsa20.encrypt(text, iv: ivSalsa20);
-    // print(encrypted.bytes);
-    // print(encrypted.base16);
-    // print(encrypted.base64);
     return encrypted;
   }
 
-  static decryptSalsa20(text) {
+  static String decryptSalsa20(encrypt.Encrypted text) {
     return encrypteSalsa20.decrypt(text, iv: ivSalsa20);
   }
 }

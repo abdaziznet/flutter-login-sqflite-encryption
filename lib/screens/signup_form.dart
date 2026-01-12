@@ -8,21 +8,21 @@ import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:flutter_login_signup_sqflite_app/Utils/encryption.dart';
 
 class SignUpForm extends StatefulWidget {
-  SignUpForm({Key? key}) : super(key: key);
+  const SignUpForm({Key? key}) : super(key: key);
 
   @override
   State<SignUpForm> createState() => _SignUpFormState();
 }
 
 class _SignUpFormState extends State<SignUpForm> {
-  final formKey = new GlobalKey<FormState>();
+  final formKey = GlobalKey<FormState>();
   final txtUserName = TextEditingController();
   final txtPassword = TextEditingController();
   final txtConfirmPassword = TextEditingController();
   final txtEmail = TextEditingController();
 
-  var dbHelper;
-  var encryptedPwd;
+  late DbHelper dbHelper;
+  encrypt.Encrypted? encryptedPwd;
 
   @override
   void initState() {
@@ -34,100 +34,96 @@ class _SignUpFormState extends State<SignUpForm> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          title: Text('Signup'),
+          title: const Text('Signup'),
         ),
         body: Form(
           key: formKey,
           child: SingleChildScrollView(
               scrollDirection: Axis.vertical,
-              child: Container(
-                child: Center(
-                  child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SizedBox(height: 20),
-                        Image(
-                          image: AssetImage(
-                              'assets/images/business-3d-recruiter-found-an-employee.png'),
-                          fit: BoxFit.cover,
-                          height: 230,
-                        ),
-                        SizedBox(height: 30),
-                        GenTextFormField(
-                            controller: txtUserName,
-                            hintName: "User Name",
-                            inputType: TextInputType.name,
-                            icon: Icons.person),
-                        SizedBox(height: 10),
-                        GenTextFormField(
-                            controller: txtEmail,
-                            inputType: TextInputType.emailAddress,
-                            hintName: "Email",
-                            icon: Icons.email),
-                        SizedBox(height: 10),
-                        GenTextFormField(
-                            controller: txtPassword,
-                            obscureText: true,
-                            hintName: "Password",
-                            icon: Icons.lock),
-                        SizedBox(height: 10),
-                        GenTextFormField(
-                            controller: txtConfirmPassword,
-                            obscureText: true,
-                            hintName: "Confirm Password",
-                            icon: Icons.lock),
-                        SizedBox(height: 10),
-                        Container(
-                          width: double.infinity,
-                          margin: EdgeInsets.all(30),
-                          padding: EdgeInsets.symmetric(horizontal: 20),
-                          child: FlatButton(
-                            onPressed: () {
-                              signUp();
-                            },
-                            color: Colors.green,
-                            child: Text(
-                              "Signup",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 20,
-                              ),
+              child: Center(
+                child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const SizedBox(height: 20),
+                      const Image(
+                        image: AssetImage(
+                            'assets/images/business-3d-recruiter-found-an-employee.png'),
+                        fit: BoxFit.cover,
+                        height: 230,
+                      ),
+                      const SizedBox(height: 30),
+                      GenTextFormField(
+                          controller: txtUserName,
+                          hintName: "User Name",
+                          inputType: TextInputType.name,
+                          icon: Icons.person),
+                      const SizedBox(height: 10),
+                      GenTextFormField(
+                          controller: txtEmail,
+                          inputType: TextInputType.emailAddress,
+                          hintName: "Email",
+                          icon: Icons.email),
+                      const SizedBox(height: 10),
+                      GenTextFormField(
+                          controller: txtPassword,
+                          obscureText: true,
+                          hintName: "Password",
+                          icon: Icons.lock),
+                      const SizedBox(height: 10),
+                      GenTextFormField(
+                          controller: txtConfirmPassword,
+                          obscureText: true,
+                          hintName: "Confirm Password",
+                          icon: Icons.lock),
+                      const SizedBox(height: 10),
+                      Container(
+                        width: double.infinity,
+                        margin: const EdgeInsets.all(30),
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: ElevatedButton(
+                          onPressed: () {
+                            signUp();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.green,
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(30)),
+                          ),
+                          child: const Text(
+                            "Signup",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
                             ),
                           ),
-                          decoration: BoxDecoration(
-                              color: Colors.green,
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(30))),
                         ),
-                        Container(
-                          child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text("Does you have account?"),
-                                FlatButton(
-                                  onPressed: () {
-                                    Navigator.pushAndRemoveUntil(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (_) => LoginForm()),
-                                        (Route<dynamic> route) => false);
-                                  },
-                                  child: Text(
-                                    "Sign In",
-                                    style: TextStyle(
-                                      color: Colors.green,
-                                    ),
-                                  ),
+                      ),
+                      Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Text("Does you have account?"),
+                            TextButton(
+                              onPressed: () {
+                                Navigator.pushAndRemoveUntil(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (_) => const LoginForm()),
+                                    (Route<dynamic> route) => false);
+                              },
+                              child: const Text(
+                                "Sign In",
+                                style: TextStyle(
+                                  color: Colors.green,
                                 ),
-                              ]),
-                        )
-                      ]),
-                ),
+                              ),
+                            ),
+                          ]),
+                    ]),
               )),
         ));
   }
 
-  signUp() async {
+  Future<void> signUp() async {
     final form = formKey.currentState;
 
     if (form!.validate()) {
@@ -140,30 +136,31 @@ class _SignUpFormState extends State<SignUpForm> {
         try {
           encryptedPwd = Encryption.encryptFernet(txtPassword.text);
         } catch (e) {
-          print(e.toString());
+          debugPrint(e.toString());
+          if (!mounted) return;
           alertDialog(context, "error: save failed");
           return;
         }
 
         UserModel user = UserModel(
-            UserName: txtUserName.text,
-            Email: txtEmail.text,
-            Password: encryptedPwd is encrypt.Encrypted
-                ? encryptedPwd.base64
-                : txtPassword.text);
+            userName: txtUserName.text,
+            email: txtEmail.text,
+            password: encryptedPwd?.base64 ?? txtPassword.text);
         await dbHelper.saveUser(user).then((userData) {
+          if (!mounted) return;
           alertDialog(context, "Successfully Signup");
           Navigator.push(
-              context, MaterialPageRoute(builder: (_) => LoginForm()));
+              context, MaterialPageRoute(builder: (_) => const LoginForm()));
         }).catchError((e) {
-          //print(e.toString());
+          debugPrint(e.toString());
+          if (!mounted) return;
           alertDialog(context, "error: save failed");
         });
       }
     }
   }
 
-  clear() {
+  void clear() {
     txtUserName.clear();
     txtEmail.clear();
     txtPassword.clear();

@@ -20,12 +20,11 @@ class GenTextFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: TextFormField(
         controller: controller,
         obscureText: obscureText,
         keyboardType: inputType,
-        // validator: (val) => val!.length == 0 ? '$hintName is required' : null,
         validator: (val) {
           if (val == null || val.isEmpty) {
             return '$hintName is required';
@@ -37,10 +36,10 @@ class GenTextFormField extends StatelessWidget {
         },
         onSaved: (val) => controller.text = val!,
         decoration: InputDecoration(
-          enabledBorder: OutlineInputBorder(
+          enabledBorder: const OutlineInputBorder(
               borderRadius: BorderRadius.all(Radius.circular(30)),
               borderSide: BorderSide(color: Colors.transparent)),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: const OutlineInputBorder(
               borderRadius: BorderRadius.all(Radius.circular(30)),
               borderSide: BorderSide(color: Colors.green)),
           prefixIcon: Icon(icon),
